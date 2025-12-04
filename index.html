@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài PR Cá Nhân - VNExpress Giả Lập</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ====== TOP HEADER ====== -->
+<header class="top-header">
+    <img src="VnExpress_logo.png" class="logo">
+    <div class="date" id="today-date"></div>
+</header>
+
+<!-- ====== MENU ====== -->
+<nav class="menu">
+    <a>Thế giới</a>
+    <a>Video</a>
+    <a>Podcasts</a>
+    <a>Kinh doanh</a>
+    <a>Bất động sản</a>
+    <a>Khoa học</a>
+    <a>Giải trí</a>
+    <a>Thể thao</a>
+    <a>Pháp luật</a>
+    <a>Đời sống</a>
+</nav>
+
+<!-- ====== MAIN LAYOUT (2 CỘT) ====== -->
+<div class="layout">
+
+    <!-- ====== CỘT TRÁI: BÀI VIẾT ====== -->
+    <article class="article-box">
+
+        <div class="breadcrumb">Thế giới > Phân tích</div>
+
+        <h1 id="post-title">Chưa có bài viết!</h1>
+
+        <div class="pubdate" id="post-date"></div>
+
+        <img id="post-cover" class="cover">
+
+        <div id="post-content" class="content"></div>
+
+    </article>
+
+    <!-- ====== CỘT PHẢI: BÀI XEM NHIỀU ====== -->
+    <aside class="sidebar">
+        <h3>Bài xem nhiều</h3>
+
+        <div class="side-item">
+            <img class="thumb" src="mytam.jpg">
+            <p>Mỹ Tâm chia sẻ bí quyết xây dựng thương hiệu cá nhân</p>
+        </div>
+
+        <div class="side-item">
+            <img class="thumb" src="animebao.avif">
+            <p>'Kiệt tác' anime Look Back được chuyển thể thành live-action, khi nào ra mắt?</p>
+        </div>
+
+        <div class="side-item">
+            <img class="thumb" src="casinhat.avif">
+            <p>Ca sĩ Nhật bị cắt micro, hủy show diễn: Hai sự kiện khuấy đảo cộng đồng mạng Trung Quốc</p>
+        </div>
+    </aside>
+
+</div>
+
+<!-- ====== NÚT TẠO BÀI MỚI DƯỚI CÙNG ====== -->
+<div class="bottom-create-box">
+    <a href="create.html" class="bottom-create-btn">➕ Tạo bài PR mới</a>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+    <div class="footer-col">Trang chủ</div>
+    <div class="footer-col">Thời sự</div>
+    <div class="footer-col">Kinh doanh</div>
+    <div class="footer-col">Giải trí</div>
+    <div class="footer-col">Pháp luật</div>
+</footer>
+
+<script>
+    // Ngày giờ thực tế
+    const d = new Date();
+    const days = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+
+    document.getElementById("today-date").innerText =
+        days[d.getDay()] + ", " +
+        String(d.getDate()).padStart(2,'0') + "/" +
+        String(d.getMonth()+1).padStart(2,'0') + "/" +
+        d.getFullYear();
+
+    // Load bài viết từ localStorage
+    const post = JSON.parse(localStorage.getItem("pr-post"));
+
+    if(post){
+        document.getElementById("post-title").innerText = post.title;
+        document.getElementById("post-cover").src = post.cover;
+        document.getElementById("post-content").innerHTML = post.content;
+
+        document.getElementById("post-date").innerText =
+            days[d.getDay()] + ", " +
+            String(d.getDate()).padStart(2,'0') + "/" +
+            String(d.getMonth()+1).padStart(2,'0') + "/" +
+            d.getFullYear();
+    }
+</script>
+
+</body>
+</html>

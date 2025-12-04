@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Viết Bài PR</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- TinyMCE -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.7.0/tinymce.min.js"></script>
+
+
+</head>
+<body>
+
+<div class="create-box">
+    <h1>Viết Bài PR</h1>
+
+    <label>Ảnh bìa:</label>
+    <input type="file" id="coverInput" accept="image/*">
+
+    <label>Tiêu đề:</label>
+    <input type="text" id="titleInput" placeholder="Nhập tiêu đề...">
+
+    <label>Nội dung:</label>
+    <textarea id="contentInput"></textarea>
+
+    <button class="submit-btn" onclick="savePost()">Tạo bài viết</button>
+</div>
+
+<script>
+    tinymce.init({
+        selector: "#contentInput",
+        height: 400,
+        plugins: "image link lists table code",
+        toolbar: "undo redo | bold italic | alignleft aligncenter alignright | bullist numlist | image link table | code",
+        menubar: false
+    });
+
+    function savePost(){
+        const reader = new FileReader();
+        const file = document.getElementById("coverInput").files[0];
+
+        reader.onload = function(e){
+            const post = {
+                title: document.getElementById("titleInput").value,
+                cover: e.target.result,
+                content: tinymce.get("contentInput").getContent()
+            };
+
+            localStorage.setItem("pr-post", JSON.stringify(post));
+            window.location.href = "index.html";
+        };
+
+        if(file) reader.readAsDataURL(file);
+        else alert("Vui lòng chọn ảnh bìa!");
+    }
+</script>
+
+
+</body>
+</html>

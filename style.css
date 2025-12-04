@@ -1,0 +1,165 @@
+/* ===== RESET ===== */
+body {
+    margin: 0;
+    background: #f5f5f5;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+/* ===== HEADER ===== */
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 60px;
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    height: 44px;
+}
+
+.date {
+    color: #666;
+    font-size: 15px;
+}
+
+/* ===== MENU ===== */
+.menu {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.menu a {
+    margin: 0 10px;
+    font-size: 15px;
+    color: #444;
+    cursor: pointer;
+}
+
+.menu a:hover {
+    color: #b30034; /* đỏ chủ đạo VNExpress */
+}
+
+/* ===== LAYOUT 2 CỘT ===== */
+.layout {
+    width: 1100px;
+    margin: 30px auto;
+    display: flex;
+    gap: 25px;
+}
+
+/* ===== BÀI VIẾT (CỘT TRÁI) ===== */
+.article-box {
+    width: 70%;
+    background: white;
+    padding: 35px;
+    border: 1px solid #ddd;
+}
+
+.breadcrumb {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.pubdate {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.cover {
+    width: 100%;
+    border-radius: 4px;
+    margin: 20px 0;
+}
+
+.content {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* ===== SIDEBAR (CỘT PHẢI) ===== */
+.sidebar {
+    width: 30%;
+}
+
+.sidebar h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #b30034;
+}
+
+.side-item {
+    background: white;
+    padding: 15px;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.side-item .thumb {
+    width: 100%;
+    height: 120px;
+    background: #ccc;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.side-item p {
+    font-size: 15px;
+    margin: 0;
+    color: #333;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    margin-top: 50px;
+    padding: 40px 60px;
+    background: white;
+    border-top: 1px solid #ddd;
+    display: flex;
+    gap: 50px;
+    font-size: 15px;
+    color: #555;
+}
+
+.footer-col {
+    cursor: pointer;
+}
+
+.footer-col:hover {
+    color: #b30034;
+}
+/* ===== NÚT TẠO BÀI Ở DƯỚI CÙNG ===== */
+.bottom-create-box {
+    text-align: center;
+    margin: 40px 0 20px 0;
+}
+
+.bottom-create-btn {
+    display: inline-block;
+    background: #ff66b3; /* hồng pastel */
+    color: white;
+    padding: 12px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.bottom-create-btn:hover {
+    background: #ff408f;
+}
